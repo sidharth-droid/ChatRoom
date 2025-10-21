@@ -11,9 +11,20 @@ clients_list = []
 clients_name = []
 
 def broadcast_message(msg):
+    """
+    Sends a message to all connected clients in the chat room.
+    Iterates through the global clients_list and transmits the given message to each client.
+    """
     for client in clients_list:
         client.send(msg)
+
 def client_handler(client):
+    """
+    Handles communication with a single client.
+    Continuously listens for incoming messages from the client and broadcasts them.
+    If an error occurs (e.g., client disconnects), it removes the client from the list,
+    closes the connection, and notifies others in the chat room.
+    """
     while True:
         try:
             msg = client.recv(1024)
@@ -27,6 +38,11 @@ def client_handler(client):
             clients_name.remove(client_name)
             break
 def receive_connections():
+    """
+    Accepts incoming client connections and sets up their participation in the chat room.
+    Prompts each client for a name, adds them to the tracking lists, and starts a new thread 
+    to handle their communication independently.
+    """
     while(True):
         print("Server Running...")
         client,addr = serverObj.accept()
@@ -42,4 +58,5 @@ def receive_connections():
         thread.start()
 
 receive_connections()
+
 
